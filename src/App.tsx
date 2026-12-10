@@ -10,6 +10,7 @@ import { CoachesSection } from './components/CoachesSection';
 import { BeginnerSection } from './components/BeginnerSection';
 import { CommunitySection } from './components/CommunitySection';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { BlogSection } from './components/BlogSection';
 import { MembershipsSection } from './components/MembershipsSection';
 import { CorporateSection } from './components/CorporateSection';
 import { LocationSection } from './components/LocationSection';
@@ -101,6 +102,11 @@ export default function App() {
 
       {/* Testimonials */}
       <TestimonialsSection />
+
+      {/* Editorial Journal & Long-Form Articles */}
+      <BlogSection
+        onOpenBooking={openBooking}
+      />
 
       {/* Membership Tiers & Comparison */}
       <MembershipsSection

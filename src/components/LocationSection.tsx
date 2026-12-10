@@ -43,7 +43,7 @@ export const LocationSection: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#87908A] max-w-md mt-4 md:mt-0 font-normal">
-            Located in the heart of Lower Parel. 18,000 sq ft of high-ceiling industrial architecture, acoustic isolation, and premium hospitality.
+            Your flagship gym in Lower Parel, Mumbai. 18,000 sq ft of high-ceiling industrial architecture, acoustic isolation, and premium hospitality off Senapati Bapat Marg.
           </p>
         </div>
 

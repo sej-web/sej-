@@ -13,7 +13,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onNavigateSchedule })
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2400&q=85"
-          alt="Athletes and commercial weight racks at FORGE Athletic Club floor"
+          alt="Athletes and commercial weight racks inside FORGE, a premier gym in Lower Parel, Mumbai"
           className="w-full h-full object-cover object-center filter brightness-[0.38] contrast-[1.18] scale-105 transition-transform duration-1000 ease-out"
           loading="eager"
         />
@@ -31,7 +31,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onNavigateSchedule })
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#151817]/90 border border-[#2B302D] mb-6 backdrop-blur-sm">
             <span className="w-2 h-2 rounded-full bg-[#C8FF35] animate-ping" />
             <span className="text-[11px] font-mono tracking-widest text-[#E9E5DC] font-semibold uppercase">
-              Flagship Athletic Club • Mumbai
+              Flagship Gym in Lower Parel • Mumbai
             </span>
             <span className="text-[#87908A] text-xs">|</span>
             <span className="text-[11px] text-[#C8FF35] font-semibold flex items-center gap-1">
@@ -50,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onNavigateSchedule })
 
           {/* Subheading */}
           <p className="text-lg sm:text-xl md:text-2xl text-[#87908A] font-normal leading-relaxed max-w-2xl mb-10">
-            A modern fitness centre built for stronger bodies, sharper minds and better everyday performance. No hype. Pure purpose.
+            A modern gym in Lower Parel, Mumbai built for stronger bodies, sharper minds, and better everyday performance. No hype. Pure purpose.
           </p>
 
           {/* Primary Action Buttons */}

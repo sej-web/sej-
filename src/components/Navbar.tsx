@@ -23,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
     { label: 'CLASSES', href: '#schedule' },
     { label: 'EQUIPMENT', href: '#equipment' },
     { label: 'COACHES', href: '#coaches' },
-    { label: 'BEGINNERS', href: '#beginners' },
+    { label: 'BLOG', href: '#blog' },
     { label: 'MEMBERSHIPS', href: '#memberships' },
     { label: 'CORPORATE', href: '#corporate' },
     { label: 'LOCATION', href: '#location' },
@@ -42,7 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
           {/* Brand Logo */}
           <a
             href="#"
-            className="group flex items-baseline gap-2 text-white font-extrabold tracking-tighter"
+            className="group flex items-baseline gap-2 text-white font-extrabold tracking-tighter whitespace-nowrap shrink-0"
             id="nav-logo"
           >
             <span className="font-heading text-2xl sm:text-3xl tracking-tight text-white group-hover:text-[#C8FF35] transition-colors">
@@ -54,12 +54,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-7 text-xs font-bold tracking-widest text-[#E9E5DC]/80">
+          <nav className="hidden xl:flex items-center gap-6 text-xs font-bold tracking-widest text-[#E9E5DC]/80">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="hover:text-[#C8FF35] transition-colors duration-150 py-1"
+                className="hover:text-[#C8FF35] transition-colors duration-150 py-1 whitespace-nowrap shrink-0"
                 id={`nav-link-${link.label.toLowerCase()}`}
               >
                 {link.label}

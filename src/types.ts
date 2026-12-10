@@ -74,3 +74,33 @@ export interface FaqItem {
   answer: string;
   category: 'general' | 'membership' | 'classes' | 'facilities';
 }
+
+export type BlogCategory = 'ALL' | 'TRAINING' | 'NUTRITION' | 'LIFESTYLE';
+
+export interface BlogSectionBlock {
+  heading: string;
+  paragraphs: string[];
+  protocolTitle?: string;
+  protocolItems?: { label: string; value: string }[];
+}
+
+export interface BlogArticle {
+  id: string;
+  slug: string;
+  issueNumber: string;
+  category: Exclude<BlogCategory, 'ALL'>;
+  title: string;
+  subtitle: string;
+  authorName: string;
+  authorRole: string;
+  publishedDate: string;
+  readTimeMinutes: number;
+  imageUrl: string;
+  imageAlt: string;
+  excerpt: string;
+  keyTakeaways: string[];
+  sections: BlogSectionBlock[];
+  relatedBookingType: string;
+  relatedBookingLabel: string;
+}
+
