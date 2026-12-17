@@ -8,7 +8,7 @@ interface CorporateSectionProps {
 
 export const CorporateSection: React.FC<CorporateSectionProps> = ({ onOpenCorporateInquiry }) => {
   return (
-    <section id="corporate" className="py-24 bg-[#E9E5DC] text-[#0B0D0C] relative">
+    <section data-section="corporate" className="py-24 bg-[#E9E5DC] text-[#0B0D0C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
@@ -84,7 +84,6 @@ export const CorporateSection: React.FC<CorporateSectionProps> = ({ onOpenCorpor
           <button
             onClick={onOpenCorporateInquiry}
             className="whitespace-nowrap px-8 py-4 bg-[#C8FF35] text-[#0B0D0C] font-heading font-extrabold text-sm uppercase tracking-wider rounded-full hover:bg-[#b8f020] hover:shadow-[0_0_25px_rgba(200,255,53,0.35)] transition-all active:scale-95 flex items-center gap-2"
-            id="corporate-inquiry-cta"
           >
             <span>TALK TO OUR WELLNESS TEAM</span>
             <ArrowRight className="w-4 h-4" />

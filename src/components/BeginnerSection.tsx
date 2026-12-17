@@ -34,7 +34,7 @@ export const BeginnerSection: React.FC<BeginnerSectionProps> = ({ onStartWithCoa
   ];
 
   return (
-    <section id="beginners" className="py-24 bg-[#0B0D0C] relative overflow-hidden">
+    <section data-section="beginners" className="py-24 bg-[#0B0D0C] relative overflow-hidden">
       {/* Decorative ambient background accents */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C8FF35]/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -116,7 +116,6 @@ export const BeginnerSection: React.FC<BeginnerSectionProps> = ({ onStartWithCoa
           <button
             onClick={onStartWithCoach}
             className="whitespace-nowrap px-8 py-4 bg-[#C8FF35] text-[#0B0D0C] font-heading font-extrabold text-sm uppercase tracking-wider rounded-full hover:bg-[#b8f020] hover:shadow-[0_0_25px_rgba(200,255,53,0.35)] transition-all duration-200 active:scale-95 flex items-center gap-2"
-            id="beginner-start-coach"
           >
             <span>START WITH A COACH</span>
             <ArrowRight className="w-4 h-4" />

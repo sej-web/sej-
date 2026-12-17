@@ -97,10 +97,40 @@ export interface BlogArticle {
   readTimeMinutes: number;
   imageUrl: string;
   imageAlt: string;
+  imageFileName: string;
+  imageCaption: string;
   excerpt: string;
   keyTakeaways: string[];
   sections: BlogSectionBlock[];
+  internalLinks: { label: string; href: string; description: string }[];
+  outboundLinks: { label: string; href: string; source: string }[];
   relatedBookingType: string;
   relatedBookingLabel: string;
 }
+
+export type SupplementCategory = 'ALL' | 'CREATINE' | 'WHEY PROTEIN' | 'PRE-WORKOUT';
+
+export type SupplementBrand = 'ALL' | 'Wellcore' | 'MuscleBlaze' | 'Nakpro';
+
+export interface SupplementProduct {
+  id: string;
+  name: string;
+  brand: Exclude<SupplementBrand, 'ALL'>;
+  category: Exclude<SupplementCategory, 'ALL'>;
+  priceInr: number;
+  mrpInr: number;
+  packSize: string;
+  servings: number;
+  flavor: string;
+  keyMetric: string;
+  description: string;
+  highlights: string[];
+  imageUrl: string;
+  imageAlt: string;
+  imageFileName: string;
+  imageCaption: string;
+  availability: string;
+}
+
+
 

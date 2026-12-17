@@ -3,10 +3,10 @@ import { Menu, X, ArrowUpRight, Phone, Clock, MapPin } from 'lucide-react';
 
 interface NavbarProps {
   onOpenBooking: (type?: string, details?: string) => void;
-  onNavigateSchedule: () => void;
+  onNavigatePath: (path: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedule }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigatePath }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -19,15 +19,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
   }, []);
 
   const navLinks = [
-    { label: 'TRAIN', href: '#train' },
-    { label: 'CLASSES', href: '#schedule' },
-    { label: 'EQUIPMENT', href: '#equipment' },
-    { label: 'COACHES', href: '#coaches' },
-    { label: 'BLOG', href: '#blog' },
-    { label: 'MEMBERSHIPS', href: '#memberships' },
-    { label: 'CORPORATE', href: '#corporate' },
-    { label: 'LOCATION', href: '#location' },
+    { label: 'TRAIN', href: '/training' },
+    { label: 'CLASSES', href: '/classes' },
+    { label: 'EQUIPMENT', href: '/equipment' },
+    { label: 'COACHES', href: '/coaches' },
+    { label: 'SUPPLEMENTS', href: '/supplements' },
+    { label: 'JOURNAL', href: '/journal' },
+    { label: 'MEMBERSHIPS', href: '/memberships' },
+    { label: 'LOCATION', href: '/location' },
   ];
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    onNavigatePath(path);
+  };
 
   return (
     <>
@@ -41,9 +47,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
           <a
-            href="#"
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
             className="group flex items-baseline gap-2 text-white font-extrabold tracking-tighter whitespace-nowrap shrink-0"
-            id="nav-logo"
           >
             <span className="font-heading text-2xl sm:text-3xl tracking-tight text-white group-hover:text-[#C8FF35] transition-colors">
               FORGE
@@ -53,14 +59,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
             </span>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-6 text-xs font-bold tracking-widest text-[#E9E5DC]/80">
+          {/* Desktop Navigation Links (Clean URLs, no hash links) */}
+          <nav className="hidden xl:flex items-center gap-5 text-xs font-bold tracking-widest text-[#E9E5DC]/80">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
                 className="hover:text-[#C8FF35] transition-colors duration-150 py-1 whitespace-nowrap shrink-0"
-                id={`nav-link-${link.label.toLowerCase()}`}
               >
                 {link.label}
               </a>
@@ -71,24 +77,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
           <div className="hidden md:flex items-center gap-3">
             <a
               href="tel:+919987684057"
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-[#E9E5DC] hover:text-[#C8FF35] border border-transparent hover:border-[#2B302D] rounded-full transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-[#E9E5DC] hover:text-[#C8FF35] border border-transparent hover:border-[#2B302D] rounded-full transition-colors whitespace-nowrap shrink-0"
               title="Call to buy membership or passes"
-              id="nav-direct-call"
             >
               <Phone className="w-3.5 h-3.5 text-[#C8FF35]" />
               <span>BUY / INQUIRE: <strong>9987684057</strong></span>
             </a>
-            <button
-              onClick={onNavigateSchedule}
-              className="px-4 py-2 text-xs font-bold tracking-widest text-[#E9E5DC] border border-[#333835] hover:border-[#C8FF35] hover:text-[#C8FF35] rounded-full transition-all duration-150"
-              id="nav-cta-schedule"
+            <a
+              href="/classes"
+              onClick={(e) => handleLinkClick(e, '/classes')}
+              className="px-4 py-2 text-xs font-bold tracking-widest text-[#E9E5DC] border border-[#333835] hover:border-[#C8FF35] hover:text-[#C8FF35] rounded-full transition-all duration-150 whitespace-nowrap shrink-0"
             >
               VIEW SCHEDULE
-            </button>
+            </a>
             <button
+              type="button"
               onClick={() => onOpenBooking('trial', 'First Session Free Pass')}
-              className="px-5 py-2 text-xs font-extrabold tracking-widest bg-[#C8FF35] text-[#0B0D0C] hover:bg-[#b8f020] hover:shadow-[0_0_20px_rgba(200,255,53,0.35)] rounded-full transition-all duration-150 active:scale-95"
-              id="nav-cta-join"
+              className="px-5 py-2 text-xs font-extrabold tracking-widest bg-[#C8FF35] text-[#0B0D0C] hover:bg-[#b8f020] hover:shadow-[0_0_20px_rgba(200,255,53,0.35)] rounded-full transition-all duration-150 active:scale-95 whitespace-nowrap shrink-0"
             >
               START FREE TRIAL
             </button>
@@ -96,10 +101,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="xl:hidden p-2 text-[#E9E5DC] hover:text-[#C8FF35] focus:outline-none"
             aria-label="Toggle navigation menu"
-            id="mobile-menu-toggle"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -117,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
               <a
                 key={link.label}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => handleLinkClick(e, link.href)}
                 className="flex items-center justify-between text-lg font-heading font-bold text-[#E9E5DC] hover:text-[#C8FF35] py-2 border-b border-[#1A1D1C] transition-colors"
               >
                 <span>{link.label}</span>
@@ -127,7 +132,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
           </div>
 
           <div className="mt-8 space-y-4 pt-6 border-t border-[#232725]">
-            {/* Direct Buy Hotline Card */}
             <a
               href="tel:+919987684057"
               className="flex items-center justify-between p-3.5 rounded-xl bg-[#151817] border border-[#2B302D] active:border-[#C8FF35] transition-colors"
@@ -155,6 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
               <span>Lower Parel, Mumbai</span>
             </div>
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenBooking('trial', 'Mobile Trial Pass');
@@ -167,28 +172,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onNavigateSchedul
         </div>
       )}
 
-      {/* Sticky Bottom CTA for Mobile (VIEW CLASSES | CALL TO BUY | JOIN NOW) */}
+      {/* Sticky Bottom CTA for Mobile */}
       <div className="fixed bottom-0 left-0 right-0 z-30 md:hidden bg-[#151817]/95 backdrop-blur-md border-t border-[#2a2f2c] px-3 py-2.5 flex items-center gap-2 shadow-2xl">
-        <button
-          onClick={onNavigateSchedule}
+        <a
+          href="/classes"
+          onClick={(e) => handleLinkClick(e, '/classes')}
           className="flex-1 py-3 text-[11px] font-bold tracking-wider text-center text-[#E9E5DC] bg-[#232725] rounded-full border border-[#373d39] active:scale-98 whitespace-nowrap"
-          id="mobile-sticky-schedule"
         >
           CLASSES
-        </button>
+        </a>
         <a
           href="tel:+919987684057"
           className="px-3.5 py-3 text-[11px] font-bold font-mono text-[#E9E5DC] bg-[#0B0D0C] rounded-full border border-[#373d39] active:scale-98 flex items-center gap-1.5 whitespace-nowrap"
           title="Call 9987684057 to buy"
-          id="mobile-sticky-call"
         >
           <Phone className="w-3.5 h-3.5 text-[#C8FF35]" />
           <span>BUY: 9987684057</span>
         </a>
         <button
+          type="button"
           onClick={() => onOpenBooking('trial', 'Mobile Sticky Pass')}
           className="flex-1 py-3 text-[11px] font-extrabold tracking-wider text-center text-[#0B0D0C] bg-[#C8FF35] rounded-full shadow-[0_0_15px_rgba(200,255,53,0.3)] active:scale-98 whitespace-nowrap"
-          id="mobile-sticky-join"
         >
           JOIN
         </button>

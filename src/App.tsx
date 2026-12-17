@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Phone, MessageSquare } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -11,6 +11,7 @@ import { BeginnerSection } from './components/BeginnerSection';
 import { CommunitySection } from './components/CommunitySection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { BlogSection } from './components/BlogSection';
+import { SupplementsSection } from './components/SupplementsSection';
 import { MembershipsSection } from './components/MembershipsSection';
 import { CorporateSection } from './components/CorporateSection';
 import { LocationSection } from './components/LocationSection';
@@ -18,10 +19,15 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 import { ClassCategory, ClassSession, Coach, MembershipPlan } from './types';
+import { ROUTE_SEO_MAP, applySeoMetaForPath } from './utils/seoRouter';
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<ClassCategory>('ALL');
-  
+  const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(() => {
+    const meta = ROUTE_SEO_MAP[window.location.pathname.replace(/\/+$/, '') || '/'];
+    return meta?.articleSlug || null;
+  });
+
   // Booking modal state
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [bookingType, setBookingType] = useState<string>('trial');
@@ -33,12 +39,60 @@ export default function App() {
     setIsBookingOpen(true);
   };
 
-  const handleNavigateSchedule = () => {
-    const scheduleElem = document.getElementById('schedule');
-    if (scheduleElem) {
-      scheduleElem.scrollIntoView({ behavior: 'smooth' });
+  const scrollToSection = useCallback((sectionKey?: string) => {
+    if (!sectionKey) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
-  };
+    const target = document.querySelector(`[data-section="${sectionKey}"]`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const navigateToPath = useCallback(
+    (rawPath: string) => {
+      const cleanPath = rawPath.replace(/\/+$/, '') || '/';
+      if (window.location.pathname !== cleanPath) {
+        window.history.pushState({}, '', cleanPath);
+      }
+      applySeoMetaForPath(cleanPath);
+
+      const routeMeta = ROUTE_SEO_MAP[cleanPath];
+      setActiveArticleSlug(routeMeta?.articleSlug || null);
+
+      if (routeMeta?.section) {
+        scrollToSection(routeMeta.section);
+      } else if (cleanPath === '/') {
+        scrollToSection(undefined);
+      }
+    },
+    [scrollToSection]
+  );
+
+  useEffect(() => {
+    const initialPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    applySeoMetaForPath(initialPath);
+    const meta = ROUTE_SEO_MAP[initialPath];
+    if (meta?.articleSlug) {
+      setActiveArticleSlug(meta.articleSlug);
+    } else if (meta?.section) {
+      window.setTimeout(() => scrollToSection(meta.section), 120);
+    }
+
+    const handlePopState = () => {
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      applySeoMetaForPath(path);
+      const poppedMeta = ROUTE_SEO_MAP[path];
+      setActiveArticleSlug(poppedMeta?.articleSlug || null);
+      if (poppedMeta?.section) {
+        scrollToSection(poppedMeta.section);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [scrollToSection]);
 
   const handleBookClass = (session: ClassSession) => {
     openBooking('class', `${session.name} • ${session.day} at ${session.time} with ${session.coachName}`);
@@ -57,13 +111,14 @@ export default function App() {
       {/* Top Header */}
       <Navbar
         onOpenBooking={openBooking}
-        onNavigateSchedule={handleNavigateSchedule}
+        onNavigatePath={navigateToPath}
       />
 
       {/* Hero Section */}
       <Hero
         onOpenBooking={() => openBooking('trial', '1-Day All-Access Pass')}
-        onNavigateSchedule={handleNavigateSchedule}
+        onNavigatePath={navigateToPath}
+        isArticleOpen={Boolean(activeArticleSlug)}
       />
 
       {/* Trust Strip */}
@@ -106,7 +161,12 @@ export default function App() {
       {/* Editorial Journal & Long-Form Articles */}
       <BlogSection
         onOpenBooking={openBooking}
+        activeArticleSlug={activeArticleSlug}
+        onNavigatePath={navigateToPath}
       />
+
+      {/* Supplements Storefront */}
+      <SupplementsSection onNavigatePath={navigateToPath} />
 
       {/* Membership Tiers & Comparison */}
       <MembershipsSection
@@ -125,7 +185,7 @@ export default function App() {
       <FaqSection />
 
       {/* Brand Footer */}
-      <Footer />
+      <Footer onNavigatePath={navigateToPath} />
 
       {/* Floating Quick Buy Contact Pill (Desktop / Tablet) */}
       <aside aria-label="Sales Hotline" className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2 bg-[#151817]/95 backdrop-blur-md p-2 pl-4 rounded-full border border-[#2B302D] shadow-2xl hover:border-[#C8FF35] transition-all duration-200">
@@ -138,17 +198,15 @@ export default function App() {
           href="tel:+919987684057"
           className="p-2.5 bg-[#C8FF35] text-[#0B0D0C] rounded-full hover:bg-[#b8f020] transition-colors flex items-center justify-center shadow-md active:scale-95"
           title="Call 9987684057 to buy"
-          id="floating-call-btn"
         >
           <Phone className="w-4 h-4" />
         </a>
         <a
           href="https://wa.me/919987684057?text=Hi%2C%20I%20want%20to%20buy%20a%20FORGE%20membership"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="p-2.5 bg-[#232725] text-[#C8FF35] hover:text-white hover:bg-[#25D366] rounded-full transition-colors flex items-center justify-center border border-[#2B302D] active:scale-95"
           title="WhatsApp 9987684057 to buy"
-          id="floating-whatsapp-btn"
         >
           <MessageSquare className="w-4 h-4" />
         </a>

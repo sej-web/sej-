@@ -20,7 +20,7 @@ export const EquipmentSection: React.FC<EquipmentSectionProps> = ({ onOpenBookin
   const items = EQUIPMENT_DATA.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="equipment" className="py-24 bg-[#0B0D0C] relative">
+    <section data-section="equipment" className="py-24 bg-[#0B0D0C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#1F2321] pb-8">
@@ -73,30 +73,35 @@ export const EquipmentSection: React.FC<EquipmentSectionProps> = ({ onOpenBookin
               className="group cursor-pointer relative rounded-xl overflow-hidden bg-[#151817] border border-[#232725] hover:border-[#C8FF35] transition-all duration-300 flex flex-col justify-between shadow-xl"
             >
               {/* Product Photography Container */}
-              <div className="relative h-72 w-full overflow-hidden bg-[#0e100f]">
-                <img
-                  src={item.imageUrl}
-                  alt={item.name}
-                  className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.2] group-hover:scale-105 group-hover:brightness-[0.85] transition-all duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#151817] via-[#151817]/30 to-transparent" />
-                
-                {/* Large Editorial Number in Bebas Neue */}
-                <div className="absolute top-4 right-5 font-numbers text-5xl sm:text-6xl text-[#E9E5DC]/20 group-hover:text-[#C8FF35]/70 transition-colors pointer-events-none">
-                  {item.number}
-                </div>
+              <figure className="m-0">
+                <div className="relative h-72 w-full overflow-hidden bg-[#0e100f]">
+                  <img
+                    src={item.imageUrl}
+                    alt={`${item.name} — ${item.category.toLowerCase()} training equipment at FORGE Lower Parel`}
+                    className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.2] group-hover:scale-105 group-hover:brightness-[0.85] transition-all duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#151817] via-[#151817]/30 to-transparent" />
+                  
+                  {/* Large Editorial Number in Bebas Neue */}
+                  <div className="absolute top-4 right-5 font-numbers text-5xl sm:text-6xl text-[#E9E5DC]/20 group-hover:text-[#C8FF35]/70 transition-colors pointer-events-none">
+                    {item.number}
+                  </div>
 
-                {/* Muscle Group Chip */}
-                <div className="absolute top-4 left-4">
-                  <span className="px-2.5 py-1 bg-[#0B0D0C]/85 border border-[#2B302D] text-[10px] font-mono uppercase text-[#C8FF35] rounded">
-                    {item.muscleGroups[0]}
-                  </span>
-                </div>
+                  {/* Muscle Group Chip */}
+                  <div className="absolute top-4 left-4">
+                    <span className="px-2.5 py-1 bg-[#0B0D0C]/85 border border-[#2B302D] text-[10px] font-mono uppercase text-[#C8FF35] rounded">
+                      {item.muscleGroups[0]}
+                    </span>
+                  </div>
 
-                {/* Ambient Green Rim Glow effect on hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[inset_0_0_40px_rgba(200,255,53,0.15)]" />
-              </div>
+                  {/* Ambient Green Rim Glow effect on hover */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[inset_0_0_40px_rgba(200,255,53,0.15)]" />
+                </div>
+                <figcaption className="px-6 py-2 bg-[#101312] border-y border-[#232725] text-[11px] font-mono text-[#87908A]">
+                  {item.number} • {item.name} ({item.muscleGroups.slice(0, 2).join(', ')})
+                </figcaption>
+              </figure>
 
               {/* Card Body */}
               <div className="p-6 flex-1 flex flex-col justify-between">
@@ -152,31 +157,36 @@ export const EquipmentSection: React.FC<EquipmentSectionProps> = ({ onOpenBookin
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
           <div className="bg-[#151817] border border-[#333835] rounded-2xl max-w-2xl w-full overflow-hidden text-[#E9E5DC] shadow-2xl relative animate-fadeIn">
             {/* Modal Image Header */}
-            <div className="relative h-64 w-full">
-              <img
-                src={inspectedItem.imageUrl}
-                alt={inspectedItem.name}
-                className="w-full h-full object-cover filter brightness-[0.7] contrast-[1.2]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#151817] via-[#151817]/40 to-transparent" />
-              
-              <button
-                onClick={() => setInspectedItem(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-[#0B0D0C]/80 text-[#87908A] hover:text-white border border-[#2B302D] transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
+            <figure className="m-0">
+              <div className="relative h-64 w-full">
+                <img
+                  src={inspectedItem.imageUrl}
+                  alt={`${inspectedItem.name} commercial station specification at FORGE Lower Parel`}
+                  className="w-full h-full object-cover filter brightness-[0.7] contrast-[1.2]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#151817] via-[#151817]/40 to-transparent" />
+                
+                <button
+                  onClick={() => setInspectedItem(null)}
+                  className="absolute top-4 right-4 p-2 rounded-full bg-[#0B0D0C]/80 text-[#87908A] hover:text-white border border-[#2B302D] transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
 
-              <div className="absolute bottom-4 left-6 right-6">
-                <div className="flex items-center gap-2">
-                  <span className="font-numbers text-3xl text-[#C8FF35]">#{inspectedItem.number}</span>
-                  <span className="text-xs font-mono text-[#87908A] uppercase">{inspectedItem.category} STATION</span>
+                <div className="absolute bottom-4 left-6 right-6">
+                  <div className="flex items-center gap-2">
+                    <span className="font-numbers text-3xl text-[#C8FF35]">#{inspectedItem.number}</span>
+                    <span className="text-xs font-mono text-[#87908A] uppercase">{inspectedItem.category} STATION</span>
+                  </div>
+                  <h3 className="font-heading text-2xl sm:text-3xl font-extrabold uppercase text-white">
+                    {inspectedItem.name}
+                  </h3>
                 </div>
-                <h3 className="font-heading text-2xl sm:text-3xl font-extrabold uppercase text-white">
-                  {inspectedItem.name}
-                </h3>
               </div>
-            </div>
+              <figcaption className="px-6 py-2.5 bg-[#0B0D0C] border-y border-[#232725] text-[11px] font-mono text-[#87908A]">
+                {inspectedItem.name} — {inspectedItem.tagline}
+              </figcaption>
+            </figure>
 
             {/* Modal Content */}
             <div className="p-6 sm:p-8 space-y-6">

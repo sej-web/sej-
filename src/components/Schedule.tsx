@@ -63,7 +63,7 @@ export const Schedule: React.FC<ScheduleProps> = ({
   };
 
   return (
-    <section id="schedule" className="py-24 bg-[#151817] border-y border-[#232725] relative">
+    <section data-section="classes" className="py-24 bg-[#151817] border-y border-[#232725] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#232725] pb-8">
@@ -73,12 +73,12 @@ export const Schedule: React.FC<ScheduleProps> = ({
               <span>LIVE WEEKLY TIMETABLE</span>
             </div>
             <h2 className="text-4xl sm:text-6xl font-heading font-extrabold uppercase text-[#E9E5DC]">
-              YOUR WEEK. <br />
-              <span className="text-[#C8FF35]">YOUR WORKOUT.</span>
+              WHICH CLASSES FIT <br />
+              <span className="text-[#C8FF35]">YOUR WEEKLY SCHEDULE?</span>
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#87908A] max-w-md mt-4 md:mt-0">
-            Sessions strictly capped to guarantee personal floor space and active coach technique correction. Reserve your station in advance.
+            Book 35+ weekly coach-led strength, HIIT, cardio, mobility, and yoga sessions running daily from 06:30 to 21:00—each capped for active technique feedback.
           </p>
         </div>
 

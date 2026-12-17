@@ -12,7 +12,7 @@ export const MembershipsSection: React.FC<MembershipsSectionProps> = ({ onSelect
   const [showComparison, setShowComparison] = useState(false);
 
   return (
-    <section id="memberships" className="py-24 bg-[#151817] border-y border-[#232725] relative">
+    <section data-section="memberships" className="py-24 bg-[#151817] border-y border-[#232725] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -20,10 +20,10 @@ export const MembershipsSection: React.FC<MembershipsSectionProps> = ({ onSelect
             // TRANSPARENT INVESTMENT
           </span>
           <h2 className="text-4xl sm:text-6xl font-heading font-extrabold uppercase text-[#E9E5DC] mt-2">
-            MEMBERSHIP PLANS.
+            HOW MUCH DO LOWER PAREL MEMBERSHIPS COST?
           </h2>
           <p className="text-sm sm:text-base text-[#87908A] mt-4">
-            No initiation fees. No hidden maintenance surcharges. No lock-in penalties. Pause or cancel with simple 30-day notice.
+            Membership plans start at ₹4,099/month billed annually with zero initiation fees, no hidden surcharges, and simple 30-day pause or cancel flexibility.
           </p>
 
           {/* Monthly / Annual Billing Switch */}
@@ -77,7 +77,6 @@ export const MembershipsSection: React.FC<MembershipsSectionProps> = ({ onSelect
             <a
               href="tel:+919987684057"
               className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#C8FF35] text-[#0B0D0C] font-heading font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#b8f020] transition-colors shadow-lg active:scale-95 whitespace-nowrap"
-              id="membership-direct-call-cta"
             >
               <Phone className="w-4 h-4" />
               <span>CALL 9987684057</span>
@@ -85,9 +84,8 @@ export const MembershipsSection: React.FC<MembershipsSectionProps> = ({ onSelect
             <a
               href="https://wa.me/919987684057?text=Hi%2C%20I%20want%20to%20buy%20a%20FORGE%20Athletic%20Club%20membership"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#1A1D1C] hover:bg-[#222724] text-[#E9E5DC] hover:text-[#C8FF35] border border-[#2B302D] font-heading font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors active:scale-95 whitespace-nowrap"
-              id="membership-direct-whatsapp-cta"
             >
               <MessageSquare className="w-4 h-4 text-[#C8FF35]" />
               <span>WHATSAPP US</span>

@@ -25,12 +25,8 @@ export const LocationSection: React.FC = () => {
     Accessibility
   };
 
-  const handleDirections = () => {
-    window.open('https://maps.google.com/?q=Lower+Parel+Mumbai', '_blank');
-  };
-
   return (
-    <section id="location" className="py-24 bg-[#0B0D0C] relative">
+    <section data-section="location" className="py-24 bg-[#0B0D0C] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#1F2321] pb-8">
@@ -39,11 +35,11 @@ export const LocationSection: React.FC = () => {
               // FLAGSHIP FACILITY & ACCESS
             </span>
             <h2 className="text-4xl sm:text-6xl font-heading font-extrabold uppercase text-[#E9E5DC] mt-2">
-              COME TRAIN WITH US.
+              WHERE IS FORGE GYM IN LOWER PAREL?
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#87908A] max-w-md mt-4 md:mt-0 font-normal">
-            Your flagship gym in Lower Parel, Mumbai. 18,000 sq ft of high-ceiling industrial architecture, acoustic isolation, and premium hospitality off Senapati Bapat Marg.
+            Find our 18,000 sq ft flagship gym in Lower Parel at Unit 4B, The Foundry Mills, Senapati Bapat Marg—3 minutes from Lower Parel Metro, open 05:30–23:00 daily.
           </p>
         </div>
 
@@ -82,15 +78,17 @@ export const LocationSection: React.FC = () => {
               <span>3 Min from Lower Parel Metro / Monorail</span>
             </div>
 
-            {/* Map Action Button */}
+            {/* Map Action Anchor Link */}
             <div className="absolute bottom-4 right-4">
-              <button
-                onClick={handleDirections}
+              <a
+                href="https://maps.google.com/?q=Lower+Parel+Mumbai"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-full bg-[#C8FF35] text-[#0B0D0C] text-xs font-heading font-extrabold uppercase tracking-wider shadow-lg flex items-center gap-2 hover:bg-[#b8f020]"
               >
                 <span>OPEN IN GOOGLE MAPS</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 
@@ -150,13 +148,15 @@ export const LocationSection: React.FC = () => {
               </div>
             </div>
 
-            <button
-              onClick={handleDirections}
+            <a
+              href="https://maps.google.com/?q=Lower+Parel+Mumbai"
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-8 w-full py-4 rounded-full bg-[#232725] hover:bg-[#C8FF35] text-[#E9E5DC] hover:text-[#0B0D0C] text-xs font-heading font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-2 active:scale-95"
             >
               <span>GET STEP-BY-STEP DIRECTIONS</span>
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
 

@@ -30,7 +30,7 @@ export const TrustBar: React.FC = () => {
   ];
 
   return (
-    <section id="trust" className="bg-[#151817] border-y border-[#232725] py-8 sm:py-10">
+    <section data-section="trust" className="bg-[#151817] border-y border-[#232725] py-8 sm:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-[#262C29]">
           {stats.map((stat, idx) => {

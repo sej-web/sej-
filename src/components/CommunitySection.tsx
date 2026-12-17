@@ -60,32 +60,34 @@ export const CommunitySection: React.FC = () => {
         {/* Asymmetric Photography Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {moments.map((moment, idx) => (
-            <div
+            <figure
               key={idx}
-              className={`group relative rounded-xl overflow-hidden bg-[#0B0D0C] border border-[#232725] hover:border-[#C8FF35]/70 transition-all duration-300 shadow-xl ${moment.span}`}
+              className={`group m-0 rounded-xl overflow-hidden bg-[#0B0D0C] border border-[#232725] hover:border-[#C8FF35]/70 transition-all duration-300 shadow-xl flex flex-col ${
+                idx === 0 ? 'md:col-span-2 md:row-span-2' : ''
+              }`}
             >
-              <img
-                src={moment.url}
-                alt={moment.caption}
-                className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.15] group-hover:scale-105 group-hover:brightness-[0.85] transition-all duration-700"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0C] via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+              <div className={`relative w-full overflow-hidden flex-1 ${idx === 0 ? 'min-h-[320px] md:min-h-full' : 'h-56'}`}>
+                <img
+                  src={moment.url}
+                  alt={`${moment.caption} — FORGE Athletic Club Lower Parel community`}
+                  className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.15] group-hover:scale-105 group-hover:brightness-[0.85] transition-all duration-700"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0C] via-transparent to-transparent opacity-75 group-hover:opacity-85 transition-opacity" />
 
-              {/* Tag Chip */}
-              <div className="absolute top-4 left-4">
-                <span className="px-2.5 py-1 bg-[#0B0D0C]/85 backdrop-blur-md border border-[#2B302D] text-[10px] font-mono uppercase text-[#C8FF35] rounded">
-                  {moment.tag}
-                </span>
+                {/* Tag Chip */}
+                <div className="absolute top-4 left-4">
+                  <span className="px-2.5 py-1 bg-[#0B0D0C]/85 backdrop-blur-md border border-[#2B302D] text-[10px] font-mono uppercase text-[#C8FF35] rounded">
+                    {moment.tag}
+                  </span>
+                </div>
               </div>
 
-              {/* Caption */}
-              <div className="absolute bottom-4 left-4 right-4">
-                <p className="text-sm font-heading font-bold uppercase text-[#E9E5DC] group-hover:text-white transition-colors">
-                  {moment.caption}
-                </p>
-              </div>
-            </div>
+              {/* Visible Caption Beneath Image */}
+              <figcaption className="px-4 py-3 bg-[#0B0D0C] border-t border-[#232725] text-xs font-heading font-bold uppercase text-[#E9E5DC] group-hover:text-[#C8FF35] transition-colors">
+                {moment.caption}
+              </figcaption>
+            </figure>
           ))}
         </div>
 

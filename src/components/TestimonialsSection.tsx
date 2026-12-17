@@ -65,11 +65,16 @@ export const TestimonialsSection: React.FC = () => {
           {/* Author info & Transformation badge */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-6 border-t border-[#232725]">
             <div className="flex items-center gap-4">
-              <img
-                src={current.imageUrl}
-                alt={current.author}
-                className="w-14 h-14 rounded-full object-cover border-2 border-[#C8FF35]"
-              />
+              <figure className="m-0 flex flex-col items-center">
+                <img
+                  src={current.imageUrl}
+                  alt={`${current.author}, verified member at FORGE Lower Parel`}
+                  className="w-14 h-14 rounded-full object-cover border-2 border-[#C8FF35]"
+                />
+                <figcaption className="text-[9px] font-mono text-[#87908A] mt-1">
+                  Member Portrait
+                </figcaption>
+              </figure>
               <div>
                 <h4 className="font-heading text-lg font-bold uppercase text-white">
                   {current.author}
